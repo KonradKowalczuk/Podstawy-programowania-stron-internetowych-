@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CV – Stefan Zakolanisty</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Stefan Zakolanisty</h1>
+        <p>Leśnik w Białowieskim Parku Narodowym</p>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">🌙 Tryb ciemny</button>
+    </header>
+
+    <main class="cv">
+        <section class="card" aria-labelledby="edu-title">
+            <div class="card-head">
+                <h2 id="edu-title">Wykształcenie</h2>
+                <button type="button" class="toggle-section" aria-expanded="true" aria-controls="edu-body">Ukryj</button>
+            </div>
+            <div id="edu-body">
+                <ul>
+                    <li><span class="years">2010–2015</span> Technikum leśnicze w Białymstoku</li>
+                    <li><span class="years">2016–2019</span> Leśnictwo I stopnia w Bydgoszczy, Uniwersytet Kazimierza Wielkiego</li>
+                    <li><span class="years">2019–2021</span> Leśnictwo I stopnia w Bydgoszczy, Uniwersytet Kazimierza Wielkiego</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="exp-title">
+            <div class="card-head">
+                <h2 id="exp-title">Doświadczenie</h2>
+                <button type="button" class="toggle-section" aria-expanded="true" aria-controls="exp-body">Ukryj</button>
+            </div>
+            <div id="exp-body">
+                <ol>
+                    <li><span class="years">2022–obecnie</span> Leśnik w Białowieskim Parku Narodowym</li>
+                </ol>
+                <button type="button" id="more-btn" class="more-btn" aria-expanded="false" aria-controls="exp-details">Pokaż więcej</button>
+                <ul id="exp-details" class="details" hidden>
+                    <li>Patrole i monitoring stanu drzewostanów</li>
+                    <li>Inwentaryzacja gatunków i obserwacje przyrodnicze</li>
+                    <li>Współpraca z zespołem edukacji przyrodniczej parku</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card card--wide" aria-labelledby="skills-title">
+            <div class="card-head">
+                <h2 id="skills-title">Umiejętności</h2>
+                <button type="button" class="toggle-section" aria-expanded="true" aria-controls="skills-body">Ukryj</button>
+            </div>
+            <div id="skills-body">
+                <div class="filters" role="group" aria-label="Filtruj umiejętności">
+                    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Wszystkie</button>
+                    <button type="button" class="filter-btn" data-filter="teren" aria-pressed="false">Terenowe</button>
+                    <button type="button" class="filter-btn" data-filter="cyfrowe" aria-pressed="false">Cyfrowe</button>
+                    <button type="button" class="filter-btn" data-filter="przyroda" aria-pressed="false">Ochrona przyrody</button>
+                </div>
+                <ul class="skills-list">
+                    <li class="skill" data-category="teren">Orientacja w terenie</li>
+                    <li class="skill" data-category="teren">Pilarka spalinowa</li>
+                    <li class="skill" data-category="cyfrowe">GIS / QGIS</li>
+                    <li class="skill" data-category="cyfrowe">Obsługa GPS</li>
+                    <li class="skill" data-category="przyroda">Rozpoznawanie gatunków</li>
+                    <li class="skill" data-category="przyroda">Monitoring siedlisk</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card card--wide" aria-labelledby="contact-title">
+            <div class="card-head">
+                <h2 id="contact-title">Kontakt</h2>
+                <button type="button" class="toggle-section" aria-expanded="true" aria-controls="contact-body">Ukryj</button>
+            </div>
+            <div id="contact-body">
+                <ul>
+                    <li>Numer telefonu: <a href="tel:+48213742069">213 742 069</a></li>
+                    <li>Adres e-mail: <a href="mailto:Stedan.Zakoliński.1995@gmail.com">Stedan.Zakoliński.1995@gmail.com</a></li>
+                    <li><a href="https://bpn.gov.pl">Kontakt z parkiem</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; Stefan Zakolanisty</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
+
+    const themeBtn = document.getElementById('theme-toggle');
+
+    function applyTheme(dark) {
+        if (dark) {
+            root.setAttribute('data-theme', 'dark');
+        } else {
+            root.removeAttribute('data-theme');
+        }
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        themeBtn.textContent = dark ? ' Tryb jasny' : ' Tryb ciemny';
+    }
+
+    let savedDark = false;
+    try {
+        savedDark = localStorage.getItem('cv-theme') === 'dark';
+    } catch (e) { }
+    applyTheme(savedDark);
+
+    themeBtn.addEventListener('click', () => {
+        const dark = root.getAttribute('data-theme') !== 'dark';
+        applyTheme(dark);
+        try {
+            localStorage.setItem('cv-theme', dark ? 'dark' : 'light');
+        } catch (e) {  }
+    });
+
+   
+    document.querySelectorAll('.toggle-section').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const body = document.getElementById(btn.getAttribute('aria-controls'));
+            const willHide = !body.hidden;
+            body.hidden = willHide;
+            btn.setAttribute('aria-expanded', String(!willHide));
+            btn.textContent = willHide ? 'Pokaż' : 'Ukryj';
+        });
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const skills = document.querySelectorAll('.skill');
+
+    filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            skills.forEach((skill) => {
+                skill.hidden = filter !== 'all' && skill.dataset.category !== filter;
+            });
+        });
+    });
+
+    const moreBtn = document.getElementById('more-btn');
+    const details = document.getElementById('exp-details');
+
+    moreBtn.addEventListener('click', () => {
+        const open = details.hidden;
+        details.hidden = !open;
+        moreBtn.setAttribute('aria-expanded', String(open));
+        moreBtn.textContent = open ? 'Pokaż mniej' : 'Pokaż więcej';
+    });
+});
+
+:root {
+    --bg: #f1f5ee;
+    --surface: #ffffff;
+    --text: #1d2a1f;
+    --muted: #4a5a4d;
+    --green: #1f4d2e;
+    --green-light: #e3eddf;
+    --link: #0d5c2b;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+.site-header {
+    background: var(--green);
+    color: #fff;
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+.site-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    line-height: 1.15;
+}
+
+.site-header p {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #dcebd9;
+}
+
+.cv {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.card {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border-left: 6px solid var(--green);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.card--wide { grid-column: 1 / -1; }
+
+.card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+    color: var(--green);
+}
+
+.card ul,
+.card ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card li + li { margin-top: 0.9rem; }
+
+.years {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0 0.5rem;
+    background: var(--green-light);
+    color: var(--green);
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: #000; }
+a:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+
+.site-footer {
+    text-align: center;
+    padding: 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.site-footer p { margin: 0; }
+
+
+@media (max-width: 640px) {
+    .cv {
+        grid-template-columns: 1fr;
+        padding: 1.25rem 0.75rem;
+    }
+    .card { padding: 1.1rem; }
+    .years { display: block; margin: 0 0 0.25rem; width: fit-content; }
+    .card li { overflow-wrap: anywhere; }
+}
+
+[hidden] { display: none !important; }
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+button:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+
+.site-header { position: relative; }
+
+.theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.4rem 0.8rem;
+    background: transparent;
+    color: #fff;
+    border: 2px solid #dcebd9;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.card-head h2 { margin: 0; }
+
+.toggle-section,
+.more-btn {
+    padding: 0.2rem 0.7rem;
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+.toggle-section:hover,
+.more-btn:hover { background: var(--green); color: #fff; }
+
+.more-btn { margin-top: 0.8rem; }
+
+.details {
+    margin: 0.8rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--muted);
+}
+.card .details { list-style: disc; padding-left: 1.2rem; }
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.filter-btn {
+    padding: 0.25rem 0.8rem;
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+.filter-btn[aria-pressed="true"] { background: var(--green); color: #fff; }
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.card .skills-list li + li { margin-top: 0; }
+.skill {
+    padding: 0.2rem 0.7rem;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 4px;
+}
+
+[data-theme="dark"] {
+    --bg: #121a14;
+    --surface: #1c271f;
+    --text: #e6efe4;
+    --muted: #a9bbab;
+    --green: #8fd19e;
+    --green-light: #2a3b2e;
+    --link: #8fd19e;
+}
+[data-theme="dark"] .site-header { background: #0d2616; }
+[data-theme="dark"] .filter-btn[aria-pressed="true"],
+[data-theme="dark"] .toggle-section:hover,
+[data-theme="dark"] .more-btn:hover { background: var(--green); color: #102016; }
+[data-theme="dark"] a:hover { color: #fff; }
+
+@media (max-width: 640px) {
+    .theme-toggle { position: static; margin-top: 1rem; }
+}
